@@ -1,4 +1,2 @@
-/bin/
-/db.properties
 /lib/*.jar
 /src/DB/Db_driver.java
