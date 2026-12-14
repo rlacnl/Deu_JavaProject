@@ -1,6 +1,7 @@
 package Frame;
 
 import java.awt.*;
+import Function.MainFunctions;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
@@ -9,10 +10,21 @@ public class Main extends JFrame {
     private static final long serialVersionUID = 1L;
 
     private JPanel contentPane;
+    private MainFunctions mainFunctions;
+    private JLabel join_lbl;
+    private JLabel login_lbl;
+    private JLabel result_lbl;
+    private JButton posting_btn;
+    private JButton application_btn;
+    private JButton search_btn;
+    private JButton apply_btn;
+    private JComboBox<String> region_cb;
     private JTextField search_txf;
     private JTable list_tb;
     private JTextArea detail_txa;
     private JTextArea introduction_txa;
+    private JLabel introduction_lbl;
+    private JScrollPane introduction_scroll;
 
     public static void main(String[] args) {
         EventQueue.invokeLater(new Runnable() {
@@ -28,7 +40,7 @@ public class Main extends JFrame {
         setTitle("알바한걸음");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(800, 475);
-        setLocation(100, 100);
+        setLocationRelativeTo(null);
         setResizable(false);
 
         contentPane = new JPanel();
@@ -51,27 +63,27 @@ public class Main extends JFrame {
         title_lbl.setLocation(16, 6);
         header_pan.add(title_lbl);
 
-        JLabel join_lbl = new JLabel("회원가입");
+        join_lbl = new JLabel("회원가입");
         join_lbl.setFont(new Font("맑은 고딕", Font.PLAIN, 12));
         join_lbl.setSize(56, 22);
         join_lbl.setLocation(648, 13);
         header_pan.add(join_lbl);
 
-        JLabel login_lbl = new JLabel("로그인");
+        login_lbl = new JLabel("로그인");
         login_lbl.setFont(new Font("맑은 고딕", Font.PLAIN, 12));
-        login_lbl.setSize(41, 22);
+        login_lbl.setSize(65, 22);
         login_lbl.setLocation(703, 13);
         header_pan.add(login_lbl);
 
         // 메뉴
-        JButton posting_btn = new JButton("공고 조회");
+        posting_btn = new JButton("공고 조회");
         posting_btn.setBackground(new Color(237, 231, 249));
         posting_btn.setFont(new Font("맑은 고딕", Font.BOLD, 12));
         posting_btn.setSize(140, 28);
         posting_btn.setLocation(16, 56);
         contentPane.add(posting_btn);
 
-        JButton application_btn = new JButton("내 지원 내역");
+        application_btn = new JButton("내 지원 내역");
         application_btn.setBackground(new Color(237, 231, 249));
         application_btn.setFont(new Font("맑은 고딕", Font.BOLD, 12));
         application_btn.setSize(140, 28);
@@ -92,10 +104,10 @@ public class Main extends JFrame {
         region_lbl.setLocation(8, 10);
         search_pan.add(region_lbl);
 
-        JComboBox<String> region_cb = new JComboBox<String>(
+        region_cb = new JComboBox<String>(
             new String[] {
                 "전체", "서울", "부산", "대구", "인천",
-                "광주", "대전", "울산", "세종", "제주"
+                "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주"
             }
         );
         region_cb.setFont(new Font("맑은 고딕", Font.PLAIN, 12));
@@ -115,7 +127,7 @@ public class Main extends JFrame {
         search_txf.setLocation(214, 7);
         search_pan.add(search_txf);
 
-        JButton search_btn = new JButton("검색");
+        search_btn = new JButton("검색");
         search_btn.setBackground(new Color(124, 58, 237));
         search_btn.setForeground(Color.WHITE);
         search_btn.setFont(new Font("맑은 고딕", Font.BOLD, 12));
@@ -157,8 +169,8 @@ public class Main extends JFrame {
         // 오른쪽 공고 상세
         JPanel detail_pan = new JPanel();
         detail_pan.setBackground(Color.WHITE);
-        detail_pan.setSize(425, 114);
-        detail_pan.setLocation(343, 146);
+        detail_pan.setSize(438, 114);
+        detail_pan.setLocation(330, 146);
         detail_pan.setLayout(null);
         contentPane.add(detail_pan);
 
@@ -181,15 +193,15 @@ public class Main extends JFrame {
         detail_scroll.setViewportView(detail_txa);
 
         // 자기소개
-        JLabel introduction_lbl = new JLabel("자기소개");
+        introduction_lbl = new JLabel("자기소개");
         introduction_lbl.setFont(
             new Font("맑은 고딕", Font.BOLD, 14)
         );
-        introduction_lbl.setSize(425, 22);
+        introduction_lbl.setSize(416, 22);
         introduction_lbl.setLocation(343, 270);
         contentPane.add(introduction_lbl);
 
-        JScrollPane introduction_scroll = new JScrollPane();
+        introduction_scroll = new JScrollPane();
         introduction_scroll.setSize(425, 50);
         introduction_scroll.setLocation(343, 299);
         contentPane.add(introduction_scroll);
@@ -200,7 +212,7 @@ public class Main extends JFrame {
         introduction_txa.setWrapStyleWord(true);
         introduction_scroll.setViewportView(introduction_txa);
 
-        JButton apply_btn = new JButton("지원하기");
+        apply_btn = new JButton("지원하기");
         apply_btn.setBackground(new Color(124, 58, 237));
         apply_btn.setForeground(Color.WHITE);
         apply_btn.setFont(new Font("맑은 고딕", Font.BOLD, 12));
@@ -209,11 +221,35 @@ public class Main extends JFrame {
         contentPane.add(apply_btn);
 
         // 하단 안내
-        JLabel result_lbl = new JLabel("조회·지원 결과 안내");
+        result_lbl = new JLabel("조회·지원 결과 안내");
         result_lbl.setFont(new Font("맑은 고딕", Font.PLAIN, 12));
         result_lbl.setForeground(new Color(124, 58, 237));
         result_lbl.setSize(752, 24);
         result_lbl.setLocation(16, 396);
         contentPane.add(result_lbl);
+
+        if (!java.beans.Beans.isDesignTime()) {
+            mainFunctions = new MainFunctions(this);
+        }
     }
+
+    public Main(int memberId) {
+        this();
+        if (mainFunctions != null) mainFunctions.setLoginMember(memberId);
+    }
+
+    public JComboBox<String> getRegionCombo() { return region_cb; }
+    public JTextField getSearchField() { return search_txf; }
+    public JTable getJobTable() { return list_tb; }
+    public JTextArea getDetail() { return detail_txa; }
+    public JLabel getIntroductionLabel() { return introduction_lbl; }
+    public JScrollPane getIntroductionScroll() { return introduction_scroll; }
+    public JTextArea getIntroduction() { return introduction_txa; }
+    public JLabel getResultLabel() { return result_lbl; }
+    public JLabel getJoinLabel() { return join_lbl; }
+    public JLabel getLoginLabel() { return login_lbl; }
+    public JButton getPostingButton() { return posting_btn; }
+    public JButton getApplicationButton() { return application_btn; }
+    public JButton getSearchButton() { return search_btn; }
+    public JButton getApplyButton() { return apply_btn; }
 }

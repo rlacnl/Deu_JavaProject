@@ -2,12 +2,15 @@ package Frame;
 
 import java.awt.*;
 import javax.swing.*;
+import java.util.function.IntConsumer;
 
 public class Login extends JFrame {
 
-    private static final long serialVersionUID = 1L;
-
     private JPanel contentPane;
+    private JLabel close_lbl;
+    private JLabel result_lbl;
+    private JButton login_btn;
+    private JButton cancel_btn;
     private JTextField id_txf;
     private JPasswordField password_txf;
 
@@ -47,7 +50,7 @@ public class Login extends JFrame {
         title_lbl.setLocation(14, 6);
         header_pan.add(title_lbl);
 
-        JLabel close_lbl = new JLabel("닫기");
+        close_lbl = new JLabel("닫기");
         close_lbl.setSize(50, 22);
         close_lbl.setLocation(510, 12);
         header_pan.add(close_lbl);
@@ -81,23 +84,34 @@ public class Login extends JFrame {
         password_txf.setLocation(170, 152);
         contentPane.add(password_txf);
 
-        JLabel result_lbl = new JLabel("로그인 오류 안내");
+        result_lbl = new JLabel("로그인 오류 안내");
         result_lbl.setForeground(new Color(124, 58, 237));
         result_lbl.setSize(376, 24);
         result_lbl.setLocation(92, 202);
         contentPane.add(result_lbl);
 
-        JButton login_btn = new JButton("로그인");
+        login_btn = new JButton("로그인");
         login_btn.setBackground(new Color(124, 58, 237));
         login_btn.setForeground(Color.WHITE);
         login_btn.setSize(80, 28);
         login_btn.setLocation(304, 244);
         contentPane.add(login_btn);
 
-        JButton cancel_btn = new JButton("취소");
+        cancel_btn = new JButton("취소");
         cancel_btn.setBackground(new Color(237, 231, 249));
         cancel_btn.setSize(80, 28);
         cancel_btn.setLocation(390, 244);
         contentPane.add(cancel_btn);
     }
+
+    public Login(IntConsumer onLogin) {
+        this();
+    }
+
+    public JTextField getIdField() { return id_txf; }
+    public JPasswordField getPasswordField() { return password_txf; }
+    public JButton getLoginButton() { return login_btn; }
+    public JButton getCancelButton() { return cancel_btn; }
+    public JLabel getCloseLabel() { return close_lbl; }
+    public JLabel getResultLabel() { return result_lbl; }
 }
