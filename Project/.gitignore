@@ -1,2 +1,3 @@
 /lib/*.jar
 /src/DB/Db_driver.java
+/bin/
