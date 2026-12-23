@@ -8,10 +8,16 @@ public class SignUp extends JFrame {
     private static final long serialVersionUID = 1L;
 
     private JPanel contentPane;
-    private JTextField id_txf;
-    private JPasswordField password_txf;
-    private JTextField name_txf;
-    private JTextField phone_txf;
+    public JTextField id_txf;
+    public JPasswordField password_txf;
+    public JTextField name_txf;
+    public JTextField phone_txf;
+    public JComboBox<String> role_cb;
+    public JLabel close_lbl;
+    public JLabel result_lbl;
+    public JButton duplicate_btn;
+    public JButton join_btn;
+    public JButton cancel_btn;
 
     public static void main(String[] args) {
         EventQueue.invokeLater(new Runnable() {
@@ -49,7 +55,7 @@ public class SignUp extends JFrame {
         title_lbl.setLocation(14, 6);
         header_pan.add(title_lbl);
 
-        JLabel close_lbl = new JLabel("닫기");
+        close_lbl = new JLabel("닫기");
         close_lbl.setSize(50, 22);
         close_lbl.setLocation(570, 12);
         header_pan.add(close_lbl);
@@ -60,7 +66,7 @@ public class SignUp extends JFrame {
         role_lbl.setLocation(65, 69);
         contentPane.add(role_lbl);
 
-        JComboBox<String> role_cb = new JComboBox<String>(
+        role_cb = new JComboBox<String>(
             new String[] {"선택", "구직자", "고용주"}
         );
         role_cb.setSize(330, 28);
@@ -78,7 +84,7 @@ public class SignUp extends JFrame {
         id_txf.setLocation(158, 110);
         contentPane.add(id_txf);
 
-        JButton duplicate_btn = new JButton("중복 확인");
+        duplicate_btn = new JButton("중복 확인");
         duplicate_btn.setBackground(new Color(237, 231, 249));
         duplicate_btn.setSize(100, 28);
         duplicate_btn.setLocation(498, 112);
@@ -117,21 +123,21 @@ public class SignUp extends JFrame {
         phone_txf.setLocation(158, 244);
         contentPane.add(phone_txf);
 
-        JLabel result_lbl =
+        result_lbl =
             new JLabel("아이디 중복 / 필수 항목 / 입력 오류 안내");
         result_lbl.setForeground(new Color(124, 58, 237));
         result_lbl.setSize(530, 24);
         result_lbl.setLocation(90, 296);
         contentPane.add(result_lbl);
 
-        JButton join_btn = new JButton("가입");
+        join_btn = new JButton("가입");
         join_btn.setBackground(new Color(124, 58, 237));
         join_btn.setForeground(Color.WHITE);
         join_btn.setSize(80, 28);
         join_btn.setLocation(410, 342);
         contentPane.add(join_btn);
 
-        JButton cancel_btn = new JButton("취소");
+        cancel_btn = new JButton("취소");
         cancel_btn.setBackground(new Color(237, 231, 249));
         cancel_btn.setSize(93, 28);
         cancel_btn.setLocation(500, 342);

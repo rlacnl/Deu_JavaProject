@@ -2,6 +2,10 @@ package Function;
 
 import java.awt.event.*;
 import java.sql.*;
+import java.security.*;
+import java.util.Base64;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 import javax.swing.*;
 
 import DB.Db_driver;
@@ -16,7 +20,7 @@ public class LoginFunctions implements ActionListener {
 	private JPasswordField pw_tfx;
 	private JLabel result_lbl;
 
-	// 버튼과 입력창을 연결함
+	// 로그인, 취소 버튼과 닫기 라벨을 연결함
 	public LoginFunctions(Login login, JButton LoginBtn, JButton cancelBtn,
 			JTextField id_tfx, JPasswordField pw_tfx, JLabel result_lbl) {
 		this.login = login;
@@ -28,8 +32,6 @@ public class LoginFunctions implements ActionListener {
 		result_lbl.setText("");
 		LoginBtn.addActionListener(this);
 		cancelBtn.addActionListener(this);
-		id_tfx.addActionListener(this);
-		pw_tfx.addActionListener(this);
 		login.getCloseLabel().addMouseListener(new MouseAdapter() {
 			public void mouseClicked(MouseEvent e) {
 				login.dispose();
@@ -64,7 +66,7 @@ public class LoginFunctions implements ActionListener {
 			result_lbl.setText("아이디와 비밀번호를 입력해 주세요.");
 			return;
 		}
-
+		
 		if (Db_driver.con == null || Db_driver.con.isClosed()) new Db_driver();
 		Connection con = Db_driver.con;
 		if (con == null) throw new SQLException();
@@ -73,10 +75,10 @@ public class LoginFunctions implements ActionListener {
 		int memberId, role;
 		try (PreparedStatement pstmt = con.prepareStatement(sql)) {
 			pstmt.setString(1, id);
-			pstmt.setQueryTimeout(10);
+			
 			ResultSet rs = pstmt.executeQuery();
-
-			if (!rs.next() || !pw.equals(rs.getString("password"))) {
+			
+			if (!rs.next() || !matchesPassword(pw, rs.getString("password"))) {
 				result_lbl.setText("아이디 또는 비밀번호를 확인해 주세요.");
 				return;
 			}
@@ -91,10 +93,51 @@ public class LoginFunctions implements ActionListener {
 			Db_util.user.add(String.valueOf(role));
 		}
 
-		if (role == 0) new Main(memberId).setVisible(true);
-		else if (role == 1) new EmployerJobs().setVisible(true);
-		else new AdminJobs().setVisible(true);
+		if (role == 0) {
+			new Main(memberId).setVisible(true);
+		} else if (role == 1) {
+			new EmployerJobs().setVisible(true);
+		} else if (role == 2){
+			new AdminJobs().setVisible(true);
+		}
 		login.dispose();
+	}
+
+	// 가입할 때마다 다른 난수를 만들어 해시와 함께 저장함
+	static String hashPassword(String pw) {
+		byte[] salt = new byte[16];
+		new SecureRandom().nextBytes(salt);
+		byte[] key = makeKey(pw, salt);
+		if (key == null) return null;
+		Base64.Encoder encoder = Base64.getEncoder();
+		return "pbkdf2$" + encoder.encodeToString(salt) + "$" + encoder.encodeToString(key);
+	}
+
+	// 기존 계정은 원래 방식으로, 새 계정은 해시로 확인함
+	private static boolean matchesPassword(String pw, String saved) {
+		if (saved == null) return false;
+		if (!saved.startsWith("pbkdf2$")) return pw.equals(saved);
+		String[] data = saved.split("[$]", -1);
+		if (data.length != 3) return false;
+		try {
+			byte[] salt = Base64.getDecoder().decode(data[1]);
+			byte[] key = Base64.getDecoder().decode(data[2]);
+			if (salt.length != 16) return false;
+			byte[] input = makeKey(pw, salt);
+			return input != null && MessageDigest.isEqual(key, input);
+		} catch (Exception e) {
+			return false;
+		}
+	}
+
+	// 가입과 로그인에 같은 방식으로 비밀번호 해시를 만듦
+	private static byte[] makeKey(String pw, byte[] salt) {
+		PBEKeySpec spec = new PBEKeySpec(pw.toCharArray(), salt, 600000, 256);
+		try {
+			return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
+		} catch (Exception e) {
+			return null;
+		}
 	}
 
 	// 로그인 화면에 기능을 연결함

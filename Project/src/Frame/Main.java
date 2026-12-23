@@ -44,7 +44,7 @@ public class Main extends JFrame {
     public Main() {
     	setIconImage(Toolkit.getDefaultToolkit().getImage("icon.ico"));
         setTitle("알바한걸음");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setSize(800, 475);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -162,8 +162,12 @@ public class Main extends JFrame {
 
         list_tb = new JTable();
         list_tb.setModel(new DefaultTableModel(
-            new String[] {"공고 제목", "근무 지역"}, 7
+            new String[] {"공고 제목", "근무 지역", "공고 번호", "상세"}, 0
         ));
+        list_tb.removeColumn(list_tb.getColumn("공고 번호"));
+        list_tb.removeColumn(list_tb.getColumn("상세"));
+        list_tb.setDefaultEditor(Object.class, null);
+        list_tb.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         list_tb.setFont(TEXT);
         list_tb.setRowHeight(24);
         list_tb.setFillsViewportHeight(true);
