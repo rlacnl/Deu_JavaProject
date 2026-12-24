@@ -36,7 +36,9 @@ public class MainFunctions extends MouseAdapter implements ActionListener, ListS
 		main.getLoginLabel().addMouseListener(this);
 
 		main.addWindowListener(new WindowAdapter() {
-			public void windowClosing(WindowEvent e) { if (confirmDraft()) main.dispose(); }
+			public void windowClosing(WindowEvent e) {
+				if (confirmDraft()) main.dispose(); 
+			}
 		});
 		setLoginMember(0);
 	}
@@ -52,12 +54,16 @@ public class MainFunctions extends MouseAdapter implements ActionListener, ListS
 			login.addWindowListener(back);
 			main.setVisible(false);
 			login.setVisible(true);
-		} else if (role != 0) result_lbl.setText("구직자만 이용할 수 있습니다.");
-		else if (btn == main.getApplyButton()) applyJob();
-		else if (btn == main.getApplicationButton() && confirmDraft()) {
+		} else if (role != 0) {
+			result_lbl.setText("구직자만 이용할 수 있습니다.");
+		} else if (btn == main.getApplyButton()) {
+			applyJob();
+		} else if (btn == main.getApplicationButton() && confirmDraft()) {
 			MyApplications list = new MyApplications();
 			list.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 			list.addWindowListener(back);
+			list.user_lbl.setText(main.getJoinLabel().getText());
+			new MyApplicationsFunctions(list, this, memberId);
 			main.setVisible(false);
 			list.setVisible(true);
 		}
@@ -71,7 +77,9 @@ public class MainFunctions extends MouseAdapter implements ActionListener, ListS
 				login.addWindowListener(back);
 				main.setVisible(false);
 				login.setVisible(true);
-			} else if (confirmDraft()) setLoginMember(0);
+			} else if (confirmDraft()) { 
+				setLoginMember(0);
+			}
 		} else if (e.getSource() == main.getJoinLabel() && role == -1) {
 			SignUp signup = new SignUp();
 			join = new JoinFunctions(signup);
@@ -97,30 +105,42 @@ public class MainFunctions extends MouseAdapter implements ActionListener, ListS
 					name = rs.getString("name");
 					role = rs.getInt("role");
 				}
-			} catch (SQLException e) { result_lbl.setText("회원 조회에 실패했습니다."); }
+			} catch (SQLException e) { 
+				result_lbl.setText("회원 조회에 실패했습니다."); 
+			}
 		}
-		if (role == -1 && (memberId > 0 || id > 0)) Db_util.user.clear();
+		if (role == -1 && (memberId > 0 || id > 0)) {
+			Db_util.user.clear();
+		}
 		memberId = role == -1 ? 0 : id;
 		main.getJoinLabel().setText(name);
 		main.getLoginLabel().setText(role == -1 ? "로그인" : "로그아웃");
 		main.getIntroduction().setEditable(role == 0);
 		main.getIntroduction().setText(role == -1 ? "로그인 후 이용할 수 있습니다." : "");
-		if (id == 0) searchJobs(false);
+		if (id == 0) {
+			searchJobs(false);
+		}
 	}
 	// DB 연결을 가져옴
-	private Connection getConnection() throws SQLException {
-		if (Db_driver.con == null || Db_driver.con.isClosed()) new Db_driver();
-		if (Db_driver.con == null) throw new SQLException();
+	Connection getConnection() throws SQLException {
+		if (Db_driver.con == null || Db_driver.con.isClosed()) {
+			new Db_driver();
+		}
+		if (Db_driver.con == null) {
+			throw new SQLException();
+		}
 		return Db_driver.con;
 	}
 	// 지역과 공고 제목으로 검색함
-	private void searchJobs(boolean reset) {
+	void searchJobs(boolean reset) {
 		String title = reset ? "" : main.getSearchField().getText().trim();
 		if (title.codePointCount(0, title.length()) > 100) {
 			result_lbl.setText("검색어는 100자까지 입력해 주세요.");
 			return;
 		}
-		if (!confirmDraft()) return;
+		if (!confirmDraft()) {
+			return;
+		}
 		if (reset) {
 			main.getRegionCombo().setSelectedIndex(0);
 			main.getSearchField().setText("");
@@ -129,7 +149,9 @@ public class MainFunctions extends MouseAdapter implements ActionListener, ListS
 		model.setRowCount(0);
 		main.getDetail().setText("");
 		String area = (String) main.getRegionCombo().getSelectedItem();
-		if (area == null || area.equals("전체")) area = "";
+		if (area == null || area.equals("전체")) {
+			area = "";
+		}
 		String full = area.replace("경남", "경상남").replace("경북", "경상북")
 				.replace("전남", "전라남").replace("전북", "전라북")
 				.replace("충남", "충청남").replace("충북", "충청북");
@@ -150,12 +172,16 @@ public class MainFunctions extends MouseAdapter implements ActionListener, ListS
 			}
 			int count = model.getRowCount();
 			result_lbl.setText(count == 0 ? "검색 결과가 없습니다." : "공고 " + count + "건을 조회했습니다.");
-		} catch (SQLException e) { result_lbl.setText("공고 조회에 실패했습니다."); }
+		} catch (SQLException e) { 
+			result_lbl.setText("공고 조회에 실패했습니다."); 
+		}
 	}
 	// 선택한 공고 상세를 표시함
 	public void valueChanged(ListSelectionEvent e) {
 		int selected = tb.getSelectedRow();
-		if (e.getValueIsAdjusting() || selected == row) return;
+		if (e.getValueIsAdjusting() || selected == row) {
+			return;
+		}
 		if (!confirmDraft()) {
 			if (row < 0) tb.clearSelection();
 			else tb.setRowSelectionInterval(row, row);
@@ -168,7 +194,9 @@ public class MainFunctions extends MouseAdapter implements ActionListener, ListS
 	// 모집 중인 공고에 구직자만 지원함
 	private void applyJob() {
 		String intro = main.getIntroduction().getText().trim();
-		if (row < 0) { result_lbl.setText("지원할 공고를 선택해 주세요."); return; }
+		if (row < 0) { 
+			result_lbl.setText("지원할 공고를 선택해 주세요."); return; 
+		}
 		if (intro.isBlank() || intro.codePointCount(0, intro.length()) > 500) {
 			result_lbl.setText("자기소개를 1~500자로 입력해 주세요.");
 			return;
@@ -194,8 +222,12 @@ public class MainFunctions extends MouseAdapter implements ActionListener, ListS
 	}
 	// 작성 중인 자기소개를 지울지 확인함
 	private boolean confirmDraft() {
-		if (role != 0 || main.getIntroduction().getText().isEmpty()) return true;
-		if (!confirm("작성 중인 자기소개를 지울까요?")) return false;
+		if (role != 0 || main.getIntroduction().getText().isEmpty()) {
+			return true;
+		}
+		if (!confirm("작성 중인 자기소개를 지울까요?")) {
+			return false;
+		}
 		main.getIntroduction().setText("");
 		return true;
 	}
