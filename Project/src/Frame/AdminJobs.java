@@ -9,17 +9,16 @@ public class AdminJobs extends JFrame {
     private static final long serialVersionUID = 1L;
 
     private JPanel contentPane;
-    private JTextField search_txf;
-    private JTable job_tb;
-    private JTextArea detail_txa;
+    public JTextField search_txf;
+    public JTable job_tb;
+    public JTextArea detail_txa;
+
+    public JLabel logout_lbl, result_lbl;
+    public JButton jobs_btn, members_btn, search_btn;
+    public JButton hide_btn, confirm_btn, cancel_btn;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                AdminJobs frame = new AdminJobs();
-                frame.setVisible(true);
-            }
-        });
+        Function.LoginFunctions.main(args);
     }
 
     public AdminJobs() {
@@ -55,18 +54,18 @@ public class AdminJobs extends JFrame {
         admin_lbl.setLocation(613, 14);
         header_pan.add(admin_lbl);
 
-        JLabel logout_lbl = new JLabel("로그아웃");
+        logout_lbl = new JLabel("로그아웃");
         logout_lbl.setSize(55, 22);
         logout_lbl.setLocation(690, 14);
         header_pan.add(logout_lbl);
 
-        JButton jobs_btn = new JButton("공고 관리");
+        jobs_btn = new JButton("공고 관리");
         jobs_btn.setBackground(new Color(237, 231, 249));
         jobs_btn.setSize(140, 28);
         jobs_btn.setLocation(16, 56);
         contentPane.add(jobs_btn);
 
-        JButton members_btn = new JButton("회원 조회");
+        members_btn = new JButton("회원 조회");
         members_btn.setBackground(new Color(237, 231, 249));
         members_btn.setSize(140, 28);
         members_btn.setLocation(156, 56);
@@ -77,7 +76,7 @@ public class AdminJobs extends JFrame {
         search_txf.setLocation(26, 100);
         contentPane.add(search_txf);
 
-        JButton search_btn = new JButton("검색");
+        search_btn = new JButton("검색");
         search_btn.setBackground(new Color(237, 231, 249));
         search_btn.setSize(165, 26);
         search_btn.setLocation(590, 100);
@@ -90,8 +89,19 @@ public class AdminJobs extends JFrame {
 
         job_tb = new JTable();
         job_tb.setModel(new DefaultTableModel(
-            new String[] {"공고 제목", "고용주", "모집 상태"}, 7
-        ));
+            new String[] {"공고 제목", "고용주", "모집 상태", "공고 번호", "상세"}, 0
+        ) {
+            private static final long serialVersionUID = 1L;
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
+        job_tb.removeColumn(job_tb.getColumn("공고 번호"));
+        job_tb.removeColumn(job_tb.getColumn("상세"));
+        job_tb.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        job_tb.getColumnModel().getColumn(0).setPreferredWidth(145);
+        job_tb.getColumnModel().getColumn(1).setPreferredWidth(60);
+        job_tb.getColumnModel().getColumn(2).setPreferredWidth(68);
         job_tb.setFont(new Font("맑은 고딕", Font.PLAIN, 12));
         job_tb.setRowHeight(24);
         job_tb.setFillsViewportHeight(true);
@@ -123,27 +133,27 @@ public class AdminJobs extends JFrame {
         detail_txa.setWrapStyleWord(true);
         detail_scroll.setViewportView(detail_txa);
 
-        JButton hide_btn = new JButton("공고 숨김 처리");
+        hide_btn = new JButton("공고 숨김 처리");
         hide_btn.setBackground(new Color(124, 58, 237));
         hide_btn.setForeground(Color.WHITE);
         hide_btn.setSize(138, 28);
         hide_btn.setLocation(630, 380);
         contentPane.add(hide_btn);
 
-        JLabel result_lbl = new JLabel("공고 관리 결과 안내");
+        result_lbl = new JLabel("공고 관리 결과 안내");
         result_lbl.setForeground(new Color(124, 58, 237));
         result_lbl.setSize(540, 22);
         result_lbl.setLocation(26, 424);
         contentPane.add(result_lbl);
 
-        JButton confirm_btn = new JButton("확인");
+        confirm_btn = new JButton("확인");
         confirm_btn.setBackground(new Color(124, 58, 237));
         confirm_btn.setForeground(Color.WHITE);
         confirm_btn.setSize(76, 26);
         confirm_btn.setLocation(590, 422);
         contentPane.add(confirm_btn);
 
-        JButton cancel_btn = new JButton("취소");
+        cancel_btn = new JButton("취소");
         cancel_btn.setBackground(new Color(237, 231, 249));
         cancel_btn.setSize(76, 26);
         cancel_btn.setLocation(676, 422);

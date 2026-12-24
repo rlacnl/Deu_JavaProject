@@ -98,7 +98,7 @@ public class LoginFunctions implements ActionListener {
 		} else if (role == 1) {
 			new EmployerJobs().setVisible(true);
 		} else if (role == 2){
-			new AdminJobs().setVisible(true);
+			new AdminJobsFunctions(memberId);
 		}
 		login.dispose();
 	}

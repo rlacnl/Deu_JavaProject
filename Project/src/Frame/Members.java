@@ -9,16 +9,15 @@ public class Members extends JFrame {
     private static final long serialVersionUID = 1L;
 
     private JPanel contentPane;
-    private JTextField search_txf;
-    private JTable member_tb;
+    public JTextField search_txf;
+    public JTable member_tb;
+
+    public JLabel logout_lbl, result_lbl;
+    public JButton jobs_btn, members_btn, search_btn;
+    public JComboBox<String> search_cb;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                Members frame = new Members();
-                frame.setVisible(true);
-            }
-        });
+        Function.LoginFunctions.main(args);
     }
 
     public Members() {
@@ -54,18 +53,18 @@ public class Members extends JFrame {
         admin_lbl.setLocation(560, 12);
         header_pan.add(admin_lbl);
 
-        JLabel logout_lbl = new JLabel("로그아웃");
+        logout_lbl = new JLabel("로그아웃");
         logout_lbl.setSize(55, 22);
         logout_lbl.setLocation(650, 12);
         header_pan.add(logout_lbl);
 
-        JButton jobs_btn = new JButton("공고 관리");
+        jobs_btn = new JButton("공고 관리");
         jobs_btn.setBackground(new Color(237, 231, 249));
         jobs_btn.setSize(140, 28);
         jobs_btn.setLocation(16, 56);
         contentPane.add(jobs_btn);
 
-        JButton members_btn = new JButton("회원 조회");
+        members_btn = new JButton("회원 조회");
         members_btn.setBackground(new Color(237, 231, 249));
         members_btn.setSize(140, 28);
         members_btn.setLocation(156, 56);
@@ -77,7 +76,7 @@ public class Members extends JFrame {
         searchType_lbl.setLocation(16, 100);
         contentPane.add(searchType_lbl);
 
-        JComboBox<String> search_cb = new JComboBox<String>(
+        search_cb = new JComboBox<String>(
             new String[] {"아이디", "이름"}
         );
         search_cb.setSize(118, 30);
@@ -89,7 +88,7 @@ public class Members extends JFrame {
         search_txf.setLocation(224, 97);
         contentPane.add(search_txf);
 
-        JButton search_btn = new JButton("검색");
+        search_btn = new JButton("검색");
         search_btn.setBackground(new Color(237, 231, 249));
         search_btn.setSize(116, 30);
         search_btn.setLocation(608, 97);
@@ -108,15 +107,20 @@ public class Members extends JFrame {
 
         member_tb = new JTable();
         member_tb.setModel(new DefaultTableModel(
-            new String[] {"아이디", "이름", "연락처", "회원 유형"}, 6
-        ));
+            new String[] {"아이디", "이름", "연락처", "회원 유형"}, 0
+        ) {
+            private static final long serialVersionUID = 1L;
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
         member_tb.setFont(new Font("맑은 고딕", Font.PLAIN, 12));
         member_tb.setRowHeight(24);
         member_tb.setFillsViewportHeight(true);
         member_tb.setGridColor(new Color(221, 214, 254));
         member_scroll.setViewportView(member_tb);
 
-        JLabel result_lbl =
+        result_lbl =
             new JLabel("조회 결과 안내 / 비밀번호 정보는 표시하지 않음");
         result_lbl.setFont(new Font("맑은 고딕", Font.PLAIN, 12));
         result_lbl.setForeground(new Color(124, 58, 237));
