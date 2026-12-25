@@ -9,19 +9,18 @@ public class Applicants extends JFrame {
     private static final long serialVersionUID = 1L;
 
     private JPanel contentPane;
-    private JTable applicant_tb;
-    private JTextArea detail_txa;
-    private JTextField interviewAt_txf;
-    private JTextField interviewPlace_txf;
-    private JTextField startDate_txf;
+    public JTable applicant_tb;
+    public JTextArea detail_txa;
+    public JTextField interviewAt_txf;
+    public JTextField interviewPlace_txf;
+    public JTextField startDate_txf;
+
+    public JLabel user_lbl, logout_lbl, status_lbl, result_lbl;
+    public JButton jobs_btn, applicants_btn, search_btn, propose_btn, complete_btn, offer_btn, reject_btn;
+    public JComboBox<String> job_cb;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                Applicants frame = new Applicants();
-                frame.setVisible(true);
-            }
-        });
+        Function.LoginFunctions.main(args);
     }
 
     public Applicants() {
@@ -29,7 +28,7 @@ public class Applicants extends JFrame {
         setTitle("알바한걸음 - 지원자 관리");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(980, 660);
-        setLocation(100, 100);
+        setLocationRelativeTo(null);
         setResizable(false);
 
         contentPane = new JPanel();
@@ -51,36 +50,36 @@ public class Applicants extends JFrame {
         title_lbl.setLocation(18, 8);
         header_pan.add(title_lbl);
 
-        JLabel user_lbl = new JLabel("회원명");
+        user_lbl = new JLabel("회원명");
         user_lbl.setSize(75, 22);
         user_lbl.setLocation(774, 15);
         header_pan.add(user_lbl);
 
-        JLabel logout_lbl = new JLabel("로그아웃");
+        logout_lbl = new JLabel("로그아웃");
         logout_lbl.setSize(85, 22);
         logout_lbl.setLocation(864, 15);
         header_pan.add(logout_lbl);
 
-        JButton jobs_btn = new JButton("내 공고 관리");
+        jobs_btn = new JButton("내 공고 관리");
         jobs_btn.setBackground(new Color(237, 231, 249));
         jobs_btn.setSize(174, 34);
         jobs_btn.setLocation(20, 70);
         contentPane.add(jobs_btn);
 
-        JButton applicants_btn = new JButton("지원자 관리");
+        applicants_btn = new JButton("지원자 관리");
         applicants_btn.setBackground(new Color(237, 231, 249));
         applicants_btn.setSize(174, 34);
         applicants_btn.setLocation(194, 70);
         contentPane.add(applicants_btn);
 
-        JComboBox<String> job_cb = new JComboBox<String>(
+        job_cb = new JComboBox<String>(
             new String[] {"내 공고 선택"}
         );
         job_cb.setSize(724, 42);
         job_cb.setLocation(20, 123);
         contentPane.add(job_cb);
 
-        JButton search_btn = new JButton("조회");
+        search_btn = new JButton("조회");
         search_btn.setBackground(new Color(237, 231, 249));
         search_btn.setSize(184, 42);
         search_btn.setLocation(760, 123);
@@ -99,8 +98,17 @@ public class Applicants extends JFrame {
 
         applicant_tb = new JTable();
         applicant_tb.setModel(new DefaultTableModel(
-            new String[] {"이름", "지원 상태"}, 6
-        ));
+            new String[] {"이름", "지원 상태", "지원 번호", "상세"}, 0
+        ) {
+            private static final long serialVersionUID = 1L;
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        });
+        applicant_tb.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        while (applicant_tb.getColumnCount() > 2) {
+            applicant_tb.removeColumn(applicant_tb.getColumnModel().getColumn(2));
+        }
         applicant_tb.setRowHeight(30);
         applicant_tb.setFillsViewportHeight(true);
         applicant_tb.setGridColor(new Color(221, 214, 254));
@@ -130,7 +138,7 @@ public class Applicants extends JFrame {
         detail_txa.setWrapStyleWord(true);
         detail_scroll.setViewportView(detail_txa);
 
-        JLabel status_lbl = new JLabel("지원 상태: 검토 중");
+        status_lbl = new JLabel("지원 상태: —");
         status_lbl.setSize(420, 22);
         status_lbl.setLocation(21, 99);
         detail_pan.add(status_lbl);
@@ -166,39 +174,39 @@ public class Applicants extends JFrame {
         detail_pan.add(startDate_txf);
 
         JLabel dateGuide_lbl =
-            new JLabel("출근 예정일은 최종 합격 통보 시 입력");
+            new JLabel("면접 예시  2027-03-02 14:00      출근일 예시  2027-03-04");
         dateGuide_lbl.setFont(new Font("맑은 고딕", Font.PLAIN, 12));
         dateGuide_lbl.setSize(420, 22);
         dateGuide_lbl.setLocation(21, 266);
         detail_pan.add(dateGuide_lbl);
 
-        JButton propose_btn = new JButton("면접 제안");
+        propose_btn = new JButton("면접 제안");
         propose_btn.setBackground(new Color(237, 231, 249));
         propose_btn.setSize(135, 36);
         propose_btn.setLocation(354, 503);
         contentPane.add(propose_btn);
 
-        JButton complete_btn = new JButton("면접 완료");
+        complete_btn = new JButton("면접 완료");
         complete_btn.setBackground(new Color(237, 231, 249));
         complete_btn.setSize(135, 36);
         complete_btn.setLocation(499, 503);
         complete_btn.setEnabled(false);
         contentPane.add(complete_btn);
 
-        JButton offer_btn = new JButton("최종 합격");
+        offer_btn = new JButton("최종 합격");
         offer_btn.setBackground(new Color(124, 58, 237));
         offer_btn.setForeground(Color.WHITE);
         offer_btn.setSize(135, 36);
         offer_btn.setLocation(644, 503);
         contentPane.add(offer_btn);
 
-        JButton reject_btn = new JButton("불합격");
+        reject_btn = new JButton("불합격");
         reject_btn.setBackground(new Color(237, 231, 249));
         reject_btn.setSize(135, 36);
         reject_btn.setLocation(789, 503);
         contentPane.add(reject_btn);
 
-        JLabel result_lbl = new JLabel("처리 결과 안내");
+        result_lbl = new JLabel("처리 결과 안내");
         result_lbl.setForeground(new Color(124, 58, 237));
         result_lbl.setSize(900, 24);
         result_lbl.setLocation(32, 570);

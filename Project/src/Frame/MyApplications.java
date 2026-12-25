@@ -17,12 +17,7 @@ public class MyApplications extends JFrame {
     public JButton hiringAccept_btn, hiringReject_btn;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                MyApplications frame = new MyApplications();
-                frame.setVisible(true);
-            }
-        });
+        Function.LoginFunctions.main(args);
     }
 
     public MyApplications() {
@@ -30,7 +25,6 @@ public class MyApplications extends JFrame {
         setTitle("알바한걸음 - 내 지원 내역");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(980, 600);
-        setLocation(100, 100);
         setLocationRelativeTo(null);
         setResizable(false);
 

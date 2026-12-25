@@ -33,7 +33,7 @@ public class Main extends JFrame {
     private JScrollPane introduction_scroll;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
+        MainFunctions.start(new Runnable() {
             public void run() {
                 Main frame = new Main();
                 frame.setVisible(true);
@@ -54,7 +54,6 @@ public class Main extends JFrame {
         setContentPane(contentPane);
         contentPane.setLayout(null);
 
-        // 상단
         JPanel header_pan = new JPanel();
         header_pan.setBackground(LAVENDER);
         header_pan.setSize(784, 44);
@@ -81,7 +80,6 @@ public class Main extends JFrame {
         login_lbl.setLocation(703, 13);
         header_pan.add(login_lbl);
 
-        // 메뉴
         posting_btn = new JButton("공고 조회");
         posting_btn.setBackground(LAVENDER);
         posting_btn.setFont(BOLD);
@@ -96,7 +94,6 @@ public class Main extends JFrame {
         application_btn.setLocation(156, 56);
         contentPane.add(application_btn);
 
-        // 검색
         JPanel search_pan = new JPanel();
         search_pan.setBackground(Color.WHITE);
         search_pan.setSize(752, 40);
@@ -141,7 +138,6 @@ public class Main extends JFrame {
         search_btn.setLocation(636, 7);
         search_pan.add(search_btn);
 
-        // 왼쪽 공고 목록
         JPanel list_pan = new JPanel();
         list_pan.setBackground(Color.WHITE);
         list_pan.setSize(312, 247);
@@ -176,7 +172,6 @@ public class Main extends JFrame {
         list_tb.getColumnModel().getColumn(1).setPreferredWidth(110);
         list_scroll.setViewportView(list_tb);
 
-        // 오른쪽 공고 상세
         JPanel detail_pan = new JPanel();
         detail_pan.setBackground(Color.WHITE);
         detail_pan.setSize(438, 157);
@@ -202,7 +197,6 @@ public class Main extends JFrame {
         detail_txa.setWrapStyleWord(true);
         detail_scroll.setViewportView(detail_txa);
 
-        // 자기소개
         introduction_lbl = new JLabel("자기소개");
         introduction_lbl.setFont(HEADING);
         introduction_lbl.setSize(416, 22);
@@ -228,7 +222,6 @@ public class Main extends JFrame {
         apply_btn.setLocation(662, 394);
         contentPane.add(apply_btn);
 
-        // 하단 안내
         result_lbl = new JLabel("조회·지원 결과 안내");
         result_lbl.setFont(TEXT);
         result_lbl.setForeground(PURPLE);

@@ -2,9 +2,9 @@ package Frame;
 
 import java.awt.*;
 import javax.swing.*;
-import java.util.function.IntConsumer;
 
 public class Login extends JFrame {
+    private static final long serialVersionUID = 1L;
 
     private JPanel contentPane;
     private JLabel close_lbl;
@@ -15,12 +15,7 @@ public class Login extends JFrame {
     private JPasswordField password_txf;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                Login frame = new Login();
-                frame.setVisible(true);
-            }
-        });
+        Function.LoginFunctions.main(args);
     }
 
     public Login() {
@@ -102,10 +97,6 @@ public class Login extends JFrame {
         cancel_btn.setSize(80, 28);
         cancel_btn.setLocation(390, 244);
         contentPane.add(cancel_btn);
-    }
-
-    public Login(IntConsumer onLogin) {
-        this();
     }
 
     public JTextField getIdField() { return id_txf; }

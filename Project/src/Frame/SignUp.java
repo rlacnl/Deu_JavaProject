@@ -20,10 +20,9 @@ public class SignUp extends JFrame {
     public JButton cancel_btn;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
+        Function.MainFunctions.start(new Runnable() {
             public void run() {
-                SignUp frame = new SignUp();
-                frame.setVisible(true);
+                new Function.JoinFunctions(new SignUp(), null);
             }
         });
     }

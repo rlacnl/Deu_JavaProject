@@ -8,21 +8,19 @@ public class JobEditor extends JFrame {
     private static final long serialVersionUID = 1L;
 
     private JPanel contentPane;
-    private JTextField company_txf;
-    private JTextField jobTitle_txf;
-    private JTextField location_txf;
-    private JTextField wage_txf;
-    private JTextField count_txf;
-    private JTextField schedule_txf;
-    private JTextArea description_txa;
+    public JTextField company_txf;
+    public JTextField jobTitle_txf;
+    public JTextField location_txf;
+    public JTextField wage_txf;
+    public JTextField count_txf;
+    public JTextField schedule_txf;
+    public JTextArea description_txa;
+
+    public JLabel close_lbl, result_lbl;
+    public JButton save_btn, cancel_btn;
 
     public static void main(String[] args) {
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                JobEditor frame = new JobEditor();
-                frame.setVisible(true);
-            }
-        });
+        Function.LoginFunctions.main(args);
     }
 
     public JobEditor() {
@@ -52,7 +50,7 @@ public class JobEditor extends JFrame {
         title_lbl.setLocation(14, 6);
         header_pan.add(title_lbl);
 
-        JLabel close_lbl = new JLabel("닫기");
+        close_lbl = new JLabel("닫기");
         close_lbl.setHorizontalAlignment(SwingConstants.CENTER);
         close_lbl.setHorizontalTextPosition(SwingConstants.CENTER);
         close_lbl.setSize(64, 26);
@@ -147,30 +145,29 @@ public class JobEditor extends JFrame {
         description_scroll.setSize(416, 125);
         description_scroll.setLocation(167, 309);
         contentPane.add(description_scroll);
+        description_txa = new JTextArea();
+        description_txa.setLineWrap(true);
+        description_txa.setWrapStyleWord(true);
+        description_scroll.setViewportView(description_txa);
 
-        JLabel result_lbl = new JLabel("입력 오류 및 저장 결과 안내");
+        result_lbl = new JLabel("입력 오류 및 저장 결과 안내");
         result_lbl.setForeground(new Color(124, 58, 237));
         result_lbl.setSize(416, 22);
         result_lbl.setLocation(167, 444);
         contentPane.add(result_lbl);
 
-        JButton save_btn = new JButton("저장");
+        save_btn = new JButton("저장");
         save_btn.setBackground(new Color(124, 58, 237));
         save_btn.setForeground(Color.WHITE);
         save_btn.setSize(85, 32);
         save_btn.setLocation(399, 476);
         contentPane.add(save_btn);
 
-        JButton cancel_btn = new JButton("취소");
+        cancel_btn = new JButton("취소");
         cancel_btn.setBackground(new Color(237, 231, 249));
         cancel_btn.setSize(85, 32);
         cancel_btn.setLocation(498, 476);
         contentPane.add(cancel_btn);
-        
-                description_txa = new JTextArea();
-                description_txa.setBounds(169, 313, 414, 123);
-                contentPane.add(description_txa);
-                description_txa.setLineWrap(true);
-                description_txa.setWrapStyleWord(true);
+
     }
 }
